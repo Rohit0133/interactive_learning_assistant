@@ -1,0 +1,36 @@
+name: Deploy to Hugging Face Space
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+      - name: Install dependencies
+        run: pip install -r requirements.txt huggingface_hub
+      - name: Login to Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python -c "from huggingface_hub import login; login('${{ secrets.HF_TOKEN }}')"
+      - name: Push to Space (requires HF repo already created)
+        run: |
+          # This step assumes you have created a Space and set HF_SPACE_REPO in secrets
+          python - <<'PY'
+import os, subprocess, sys
+space_repo = os.environ.get("HF_SPACE_REPO")
+if not space_repo:
+    print('Set HF_SPACE_REPO in repo secrets to the full repo (e.g. username/space-name)')
+    sys.exit(1)
+subprocess.run(['git','config','user.email','actions@github.com'])
+subprocess.run(['git','config','user.name','github-actions'])
+subprocess.run(['git','remote','add','hf', f'https://huggingface.co/spaces/{space_repo}'])
+subprocess.run(['git','push','hf','HEAD:main'])
+PY

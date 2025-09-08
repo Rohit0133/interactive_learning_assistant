@@ -1,0 +1,11 @@
+streamlit
+python-docx
+fpdf2
+requests
+wikipedia
+faiss-cpu
+
+python-dotenv
+openai
+huggingface_hub
+sentence-transformers

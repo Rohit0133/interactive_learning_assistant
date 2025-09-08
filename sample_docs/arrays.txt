@@ -1,0 +1,1 @@
+Arrays are contiguous memory data structures that store elements of the same type. Basics: indexing, traversal, common operations such as insert/delete at end.

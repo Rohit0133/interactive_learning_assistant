@@ -1,0 +1,2 @@
+Run 'streamlit run streamlit_app.py' inside the project folder to start the app.
+Mock mode is enabled if no API keys are set.

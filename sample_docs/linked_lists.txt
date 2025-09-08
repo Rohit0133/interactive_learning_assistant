@@ -1,0 +1,1 @@
+Linked Lists are linear data structures where elements are nodes, each containing data and a pointer to the next node. Types: singly, doubly, circular. Operations: insert, delete, traversal.
